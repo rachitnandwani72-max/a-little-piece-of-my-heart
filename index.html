@@ -6,40 +6,23 @@
   <title>A Little Piece of My Heart ❤️</title>
   <meta name="description" content="A little something, made with love.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#f6eedd">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z' fill='%236d1f33'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111014">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23170E19'/%3E%3Cpath d='M16 24.500s-8.500-5.200-8.500-11.200a4.700 4.700 0 0 1 8.500-2.700 4.700 4.700 0 0 1 8.500 2.700c0 6-8.500 11.200-8.500 11.200z' fill='none' stroke='%23D7BD91' stroke-width='1.600'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-screen="1">
 
-  <!-- Shared decorative shapes -->
-  <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
-    <defs>
-      <radialGradient id="waxGrad" cx="35%" cy="28%" r="80%">
-        <stop offset="0" stop-color="#a23a52"/>
-        <stop offset="0.55" stop-color="#6d1f33"/>
-        <stop offset="1" stop-color="#42101e"/>
-      </radialGradient>
-      <symbol id="heart" viewBox="0 0 32 32">
-        <path d="M16 28.5S2.5 20.4 2.5 10.9A7.4 7.4 0 0 1 16 6.8a7.4 7.4 0 0 1 13.5 4.1c0 9.5-13.500 17.600-13.500 17.600z"/>
-      </symbol>
-      <symbol id="rose" viewBox="0 0 64 64">
-        <path d="M31 44C22 43 13 48 8 58c11 2 20-3 23-14z" fill="#8a916b"/>
-        <path d="M33 44c9-1 18 4 23 14-11 2-20-3-23-14z" fill="#737a58"/>
-        <path d="M32 5c11 0 21 8 21 20S44 47 32 47 11 37 11 25 21 5 32 5z" fill="#a8566a"/>
-        <path d="M13 21c4-8 11-12 19-12s15 4 19 12c-3 8-10 12-19 12s-16-4-19-12z" fill="#c98b98"/>
-        <path d="M20 22c2-6 7-9 12-9s10 3 12 9c-2 5-6 8-12 8s-10-3-12-8z" fill="#dbaab3"/>
-        <path d="M32 17c4 0 7 2.600 7 6s-3 6-7 6-6-2.300-6-5 2-4.500 5-4.500 4 1.500 4 3.200-1.300 2.600-3 2.600" fill="none" stroke="#6d1f33" stroke-width="1.500" stroke-linecap="round"/>
-        <path d="M14 30c3 8 10 12 18 12s15-4 18-12" fill="none" stroke="#6d1f33" stroke-opacity=".35" stroke-width="1.200" stroke-linecap="round"/>
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- Floating hearts and sparkles (filled in by script.js) -->
-  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <!-- Cinematic backdrop: two soft lights, a burgundy tint, vignette and film grain -->
+  <div class="backdrop" aria-hidden="true">
+    <span class="glow glow--amber"></span>
+    <span class="glow glow--wine"></span>
+    <span class="tint"></span>
+    <span class="vignette"></span>
+    <span class="grain"></span>
+  </div>
 
   <ol class="progress" id="progress" aria-label="Progress">
     <li></li><li></li><li></li><li></li><li></li><li></li>
@@ -47,77 +30,63 @@
 
   <main id="stage">
 
-    <!-- Screen 1 — Opening -->
-    <section class="screen is-active" id="screen-1" aria-labelledby="title-1">
-      <div class="panel panel--opening">
-        <svg class="rose rose--lg" aria-hidden="true"><use href="#rose"/></svg>
-        <p class="eyebrow">A Little Piece of My Heart ❤️</p>
-        <h1 class="display" id="title-1" tabindex="-1">Hey, Mommy... <span class="emoji">❤️</span></h1>
-        <div class="flourish" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
-        <p class="lede">I know today hasn't been the easiest for you. So I made a little something, just to remind you how much you're loved.</p>
-        <p class="whisper">You don't need to reply after reading this. I just wanted you to feel loved.</p>
-        <div class="actions">
-          <button class="btn btn--primary" type="button" data-go="2">I made this for you ❤️</button>
+    <!-- Screen 1 — Cinematic opening -->
+    <section class="screen screen--opening is-active" id="screen-1" aria-labelledby="title-1">
+      <div class="panel">
+        <p class="kicker" data-reveal style="--d:300">A Little Piece of My Heart</p>
+        <p class="edition" data-reveal style="--d:750"><span>The Midnight Edition</span></p>
+        <h1 class="headline" id="title-1" tabindex="-1"><span class="word" style="--d:1250">Hey,</span> <span class="word" style="--d:1600">Mommy...</span> <span class="word emoji" style="--d:2050">❤️</span></h1>
+        <p class="lede" data-reveal style="--d:2600">I know today hasn't been the easiest for you. So I made a little something, just to remind you how much you're loved.</p>
+        <p class="aside" data-reveal style="--d:3200">You don't need to reply after reading this. I just wanted you to feel loved.</p>
+        <div class="actions" data-reveal style="--d:3750">
+          <button class="btn btn--gold" type="button" data-go="2">Enter my little world</button>
         </div>
       </div>
     </section>
 
-    <!-- Screen 2 — The envelope -->
-    <section class="screen" id="screen-2" aria-labelledby="title-2" hidden>
-      <div class="panel panel--envelope">
+    <!-- Screen 2 — The letter reveal -->
+    <section class="screen screen--invite" id="screen-2" aria-labelledby="title-2" hidden>
+      <div class="panel">
         <h2 class="sr-only" id="title-2" tabindex="-1">A letter for you</h2>
-        <div class="envelope-stage">
-          <button class="envelope" id="envelope" type="button" aria-label="Open my letter">
-            <span class="env-back"></span>
-            <span class="env-letter">
-              <span class="env-letter-line"></span>
-              <span class="env-letter-line"></span>
-              <span class="env-letter-line env-letter-line--short"></span>
-            </span>
-            <span class="env-front">
-              <span class="env-side env-side--left"></span>
-              <span class="env-side env-side--right"></span>
-              <span class="env-bottom"></span>
-            </span>
-            <span class="env-address">
-              <span class="env-to">To my Mommy,</span>
-              <span class="env-from">From someone who loves you endlessly.</span>
-            </span>
-            <span class="env-flap"></span>
-            <span class="env-seal">
-              <svg viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M16 28.500S2.500 20.400 2.500 10.900A7.400 7.400 0 0 1 16 6.800a7.400 7.400 0 0 1 13.500 4.100c0 9.500-13.500 17.600-13.500 17.600z" fill="url(#waxGrad)"/>
-                <path d="M16 23.600s-8.600-5.300-8.600-11.500a4.600 4.600 0 0 1 8.600-2.300 4.600 4.600 0 0 1 8.600 2.300c0 6.200-8.600 11.500-8.600 11.500z" fill="none" stroke="#e3c9a0" stroke-opacity=".55" stroke-width=".8"/>
-              </svg>
-            </span>
-          </button>
+        <div class="invite-stage" data-reveal style="--d:150">
+          <div class="invite-float">
+            <button class="invite" id="invite" type="button" aria-label="Open my letter">
+              <span class="invite-fold invite-fold--top"></span>
+              <span class="invite-fold invite-fold--bottom"></span>
+              <span class="invite-face">
+                <span class="invite-frame"></span>
+                <span class="invite-title">Just for you, Mommy.</span>
+                <span class="invite-sub">Something I've been wanting you to read.</span>
+              </span>
+              <span class="invite-seal">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500s-7-4.300-7-9.300a3.900 3.900 0 0 1 7-2.300 3.900 3.900 0 0 1 7 2.300c0 5-7 9.300-7 9.300z"/></svg>
+              </span>
+            </button>
+          </div>
         </div>
-        <p class="hint" id="envelope-hint">Tap the seal to open it</p>
-        <div class="actions">
-          <button class="btn btn--primary" type="button" id="open-letter">Open my letter</button>
-          <button class="btn btn--ghost" type="button" data-go="1">← Back</button>
+        <div class="actions" data-reveal style="--d:900">
+          <button class="btn btn--line" type="button" id="open-letter">Open my letter</button>
+          <button class="btn btn--text" type="button" data-go="1">Back</button>
         </div>
       </div>
     </section>
 
-    <!-- Screen 3 — The full love letter -->
-    <section class="screen" id="screen-3" aria-labelledby="title-3" hidden>
-      <div class="panel panel--letter">
-        <article class="sheet">
-          <span class="tape" aria-hidden="true"></span>
-          <svg class="rose rose--corner" aria-hidden="true"><use href="#rose"/></svg>
+    <!-- Screen 3 — The complete love letter -->
+    <section class="screen screen--letter" id="screen-3" aria-labelledby="title-3" hidden>
+      <div class="panel panel--reading">
+        <article class="reading" data-reveal style="--d:150">
           <div class="letter" id="letter">
             <h2 class="letter-salutation" id="title-3" tabindex="-1">My Dearest Mommy, ❤️</h2>
-            <p>First of all, come here and give me a big hug. ❤️</p>
+            <p class="pull">First of all, come here and give me a big hug. ❤️</p>
             <p>I wish I could be beside you right now. I wish I could hold you close, play with your hair, kiss your forehead and make you forget about all the things that are bothering you, even if it's just for a little while.</p>
             <p>I know you've had quite a tiring time. Travelling all the way from Jaipur to Panipat yesterday must have been exhausting, and I can only imagine how much more difficult it must have been while you were already dealing with period discomfort.</p>
             <p>I really wish I could have been there to take care of you, make you comfortable, bring you your favourite food, and let you rest without having to worry about anything. ❤️</p>
             <p>I know today might not be one of your happiest days. Maybe you're feeling irritated, emotional, exhausted, or just not in the mood to do anything. Maybe there are a hundred thoughts running through your mind, and you don't even feel like explaining them.</p>
-            <p>But Mommy, I want you to remember something...</p>
-            <p>I'm always here for you, my Mommy. ❤️</p>
+            <p class="pull">But Mommy, I want you to remember something...</p>
+            <p class="pull">I'm always here for you, my Mommy. ❤️</p>
             <p>I'm never going to leave you feeling like you have to deal with everything on your own. You can tell me all the things you're tired of, all the things you're thinking about, all your worries, and even the smallest things you're overthinking.</p>
             <p>You don't have to think twice before sharing anything with me. You can come to me anytime, tell me everything that's on your mind, cry if you feel like crying, complain about your day, or simply stay quiet.</p>
-            <p>I'll listen to you, sweetheart. ❤️</p>
+            <p class="pull">I'll listen to you, sweetheart. ❤️</p>
             <p>I want to be there for you on your lowest days just as much as I want to celebrate with you on your happiest days. I don't want you to feel that you have to be happy or cheerful all the time to receive my love.</p>
             <p>I love every version of you. The happy you, the sleepy you, the emotional you, the stubborn you, the silly you, and even the grumpy you. 😂❤️</p>
             <p>You don't have to be perfect to be precious to me. You don't have to pretend that everything is okay when it isn't.</p>
@@ -129,100 +98,179 @@
             <p>But until I can do all those things in person, let this little letter remind you that you have someone who genuinely cares about you, thinks about you, misses you, and wants to see you happy. ❤️</p>
             <p>And Mommy, whenever the world feels a little too much, remember that you can always come to me.</p>
             <p>You have a place in my heart where you never have to hide your feelings, explain your emotions perfectly, or pretend to be someone else.</p>
-            <p>You can just be you. And I'll still choose you, every single time. ❤️</p>
+            <p class="pull">You can just be you. And I'll still choose you, every single time. ❤️</p>
             <p>I hope this little surprise brings even the tiniest smile to your beautiful face.</p>
             <p>Now close your eyes for a second, imagine me hugging you really tightly, and take one little forehead kiss from me. 😘</p>
-            <p>I love you the most in this entire world and I miss you the most right now my mommy. ❤️</p>
+            <p class="pull">I love you the most in this entire world and I miss you the most right now my mommy. ❤️</p>
             <p class="letter-closing">Yours, always,</p>
             <p class="letter-signature">Your Gittu ke Papa ❤️</p>
           </div>
         </article>
         <div class="actions">
-          <button class="btn btn--primary" type="button" data-go="4">Continue</button>
-          <button class="btn btn--ghost" type="button" data-go="2">← Back</button>
+          <button class="btn btn--gold" type="button" data-go="4">Continue</button>
+          <button class="btn btn--text" type="button" data-go="2">Back</button>
         </div>
       </div>
     </section>
 
     <!-- Screen 4 — Ten reasons why I love you -->
-    <section class="screen" id="screen-4" aria-labelledby="title-4" hidden>
-      <div class="panel panel--wide">
-        <p class="eyebrow">Only ten, for now</p>
-        <h2 class="display display--sm" id="title-4" tabindex="-1">Ten reasons why I love you</h2>
-        <div class="flourish" aria-hidden="true"><span></span><svg><use href="#heart"/></svg><span></span></div>
-        <p class="hint">Tap a card to open it</p>
-        <ul class="cards cards--reasons" id="reasons">
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">1</span></span><span class="flip-face flip-back"><span class="flip-text">Your smile can make an ordinary day feel beautiful.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">2</span></span><span class="flip-face flip-back"><span class="flip-text">I love the little things you do without realizing.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">3</span></span><span class="flip-face flip-back"><span class="flip-text">Your voice is one of my favourite sounds.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">4</span></span><span class="flip-face flip-back"><span class="flip-text">You make even simple moments worth remembering.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">5</span></span><span class="flip-face flip-back"><span class="flip-text">I love how uniquely you are yourself.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">6</span></span><span class="flip-face flip-back"><span class="flip-text">Your silly side is one of my favourites.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">7</span></span><span class="flip-face flip-back"><span class="flip-text">I love seeing you happy.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">8</span></span><span class="flip-face flip-back"><span class="flip-text">You make me feel lucky in ways I can't explain.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">9</span></span><span class="flip-face flip-back"><span class="flip-text">Even doing absolutely nothing feels special with you.</span></span></span></button></li>
-          <li><button class="flip" type="button" aria-pressed="false"><span class="flip-inner"><span class="flip-face flip-front"><span class="numeral">10</span></span><span class="flip-face flip-back"><span class="flip-text">Because there's nobody else I'd rather call my Mommy.</span></span></span></button></li>
-        </ul>
-        <p class="afterword">I could write a thousand reasons, but I'd still find a thousand more tomorrow. ❤️</p>
-        <div class="actions">
-          <button class="btn btn--primary" type="button" data-go="5">Continue</button>
-          <button class="btn btn--ghost" type="button" data-go="3">← Back</button>
+    <section class="screen screen--reasons" id="screen-4" aria-labelledby="title-4" hidden>
+      <div class="panel">
+        <h2 class="kicker" id="title-4" tabindex="-1" data-reveal style="--d:150">Ten reasons why I love you</h2>
+        <ol class="ticks" id="reason-ticks" aria-hidden="true" data-reveal style="--d:350"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <ol class="reasons" id="reasons" data-reveal style="--d:550">
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 1: tap to reveal">
+              <span class="reason-num" aria-hidden="true">01</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">Your smile can make an ordinary day feel beautiful.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 2: tap to reveal">
+              <span class="reason-num" aria-hidden="true">02</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">I love the little things you do without realizing.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 3: tap to reveal">
+              <span class="reason-num" aria-hidden="true">03</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">Your voice is one of my favourite sounds.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 4: tap to reveal">
+              <span class="reason-num" aria-hidden="true">04</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">You make even simple moments worth remembering.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 5: tap to reveal">
+              <span class="reason-num" aria-hidden="true">05</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">I love how uniquely you are yourself.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 6: tap to reveal">
+              <span class="reason-num" aria-hidden="true">06</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">Your silly side is one of my favourites.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 7: tap to reveal">
+              <span class="reason-num" aria-hidden="true">07</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">I love seeing you happy.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 8: tap to reveal">
+              <span class="reason-num" aria-hidden="true">08</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">You make me feel lucky in ways I can't explain.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 9: tap to reveal">
+              <span class="reason-num" aria-hidden="true">09</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">Even doing absolutely nothing feels special with you.</p>
+          </li>
+          <li class="reason">
+            <button class="reason-reveal" type="button" aria-expanded="false" aria-label="Reason 10: tap to reveal">
+              <span class="reason-num" aria-hidden="true">10</span>
+              <span class="reason-hint" aria-hidden="true">Tap to reveal</span>
+            </button>
+            <p class="reason-text">Because there's nobody else I'd rather call my Mommy.</p>
+          </li>
+          <li class="reason reason--afterword">
+            <p class="reason-after">I could write a thousand reasons, but I'd still find a thousand more tomorrow. ❤️</p>
+          </li>
+        </ol>
+        <div class="actions" data-reveal style="--d:900">
+          <button class="btn btn--gold" type="button" id="reason-next">Reveal</button>
+          <button class="btn btn--text" type="button" id="reason-back">Back</button>
         </div>
       </div>
     </section>
 
     <!-- Screen 5 — Mommy's Little Comfort Corner -->
-    <section class="screen" id="screen-5" aria-labelledby="title-5" hidden>
-      <div class="panel panel--wide panel--comfort">
-        <svg class="rose" aria-hidden="true"><use href="#rose"/></svg>
-        <h2 class="display display--sm" id="title-5" tabindex="-1">Mommy's Little Comfort Corner</h2>
-        <p class="lede lede--sm">Because today, you deserve a little extra love and pampering.</p>
-        <p class="hint">Tap a card to open it</p>
-        <ul class="cards cards--comfort" id="comforts">
-          <li><button class="flip flip--comfort" type="button" aria-pressed="false"><span class="flip-inner">
-            <span class="flip-face flip-front"><span class="comfort-icon" aria-hidden="true">🤗</span><span class="comfort-title">A warm hug</span></span>
-            <span class="flip-face flip-back"><svg class="pulse-heart" aria-hidden="true"><use href="#heart"/></svg><span class="flip-text">Come here, Mommy. Hold this little heart for a few seconds. Imagine my arms wrapped around you.</span></span>
-          </span></button></li>
-          <li><button class="flip flip--comfort" type="button" aria-pressed="false"><span class="flip-inner">
-            <span class="flip-face flip-front"><span class="comfort-icon" aria-hidden="true">☕</span><span class="comfort-title">A little reminder</span></span>
-            <span class="flip-face flip-back"><span class="flip-text">Drink some water, eat something you love, and don't forget to take care of yourself.</span></span>
-          </span></button></li>
-          <li><button class="flip flip--comfort" type="button" aria-pressed="false"><span class="flip-inner">
-            <span class="flip-face flip-front"><span class="comfort-icon" aria-hidden="true">💋</span><span class="comfort-title">A forehead kiss</span></span>
-            <span class="flip-face flip-back"><span class="flip-text">Mwahhh! One forehead kiss, two cheek kisses, and unlimited kisses reserved for you.</span></span>
-          </span></button></li>
-          <li><button class="flip flip--comfort" type="button" aria-pressed="false"><span class="flip-inner">
-            <span class="flip-face flip-front"><span class="comfort-icon" aria-hidden="true">🌙</span><span class="comfort-title">Permission to rest</span></span>
-            <span class="flip-face flip-back"><span class="flip-text">No worrying about everything right now. Get comfortable, close your eyes and give yourself some rest. Everything else can wait.</span></span>
-          </span></button></li>
+    <section class="screen screen--comfort" id="screen-5" aria-labelledby="title-5" hidden>
+      <div class="panel panel--wide">
+        <h2 class="title" id="title-5" tabindex="-1" data-reveal style="--d:150">Mommy's Little Comfort Corner</h2>
+        <p class="aside" data-reveal style="--d:450">Because today, you deserve a little extra love and pampering.</p>
+        <ul class="lights" id="lights" data-reveal style="--d:800">
+          <li><button class="light" type="button" aria-expanded="false" aria-controls="comfort-0">
+            <span class="light-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 5a9.500 9.500 0 0 0 0 14M17.500 5a9.500 9.500 0 0 1 0 14"/><path d="M12 15.800s-3.600-2.200-3.600-4.800a2 2 0 0 1 3.600-1.200 2 2 0 0 1 3.600 1.200c0 2.600-3.600 4.800-3.600 4.800z"/></svg></span>
+            <span class="light-title">A warm hug</span>
+          </button></li>
+          <li><button class="light" type="button" aria-expanded="false" aria-controls="comfort-1">
+            <span class="light-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11.500h1.300a2.400 2.400 0 0 1 0 4.800H15.600"/><path d="M8.500 3.500c0 1.300 1 1.500 1 2.800M12.500 3.500c0 1.300 1 1.500 1 2.800"/></svg></span>
+            <span class="light-title">A little reminder</span>
+          </button></li>
+          <li><button class="light" type="button" aria-expanded="false" aria-controls="comfort-2">
+            <span class="light-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c2.800-3.400 5-4.200 6.600-3.200 1 .600 1.500 1 2.400 1s1.400-.400 2.400-1c1.600-1 3.800-.200 6.600 3.200-2.800 3.600-5.800 5.200-9 5.200S5.800 15.600 3 12z"/><path d="M3 12c3 .900 6 1.200 9 1.200s6-.300 9-1.200"/></svg></span>
+            <span class="light-title">A forehead kiss</span>
+          </button></li>
+          <li><button class="light" type="button" aria-expanded="false" aria-controls="comfort-3">
+            <span class="light-orb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.500 14.200A7 7 0 0 1 9.800 5.500a7 7 0 1 0 8.700 8.700z"/><path d="M16.500 4.500v3M15 6h3"/></svg></span>
+            <span class="light-title">Permission to rest</span>
+          </button></li>
         </ul>
-        <div class="actions">
-          <button class="btn btn--primary" type="button" data-go="6">Continue</button>
-          <button class="btn btn--ghost" type="button" data-go="4">← Back</button>
+        <div class="comfort" id="comfort" aria-live="polite" data-reveal style="--d:1100">
+          <p class="comfort-hint">Touch a light</p>
+          <div class="comfort-msg" id="comfort-0" aria-hidden="true">
+            <svg class="pulse-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.500s-7-4.300-7-9.300a3.900 3.900 0 0 1 7-2.300 3.900 3.900 0 0 1 7 2.300c0 5-7 9.300-7 9.300z"/></svg>
+            <h3>A warm hug 🤗</h3>
+            <p>Come here, Mommy. Hold this little heart for a few seconds. Imagine my arms wrapped around you.</p>
+          </div>
+          <div class="comfort-msg" id="comfort-1" aria-hidden="true">
+            
+            <h3>A little reminder ☕</h3>
+            <p>Drink some water, eat something you love, and don't forget to take care of yourself.</p>
+          </div>
+          <div class="comfort-msg" id="comfort-2" aria-hidden="true">
+            
+            <h3>A forehead kiss 💋</h3>
+            <p>Mwahhh! One forehead kiss, two cheek kisses, and unlimited kisses reserved for you.</p>
+          </div>
+          <div class="comfort-msg" id="comfort-3" aria-hidden="true">
+            
+            <h3>Permission to rest 🌙</h3>
+            <p>No worrying about everything right now. Get comfortable, close your eyes and give yourself some rest. Everything else can wait.</p>
+          </div>
+        </div>
+        <div class="actions" data-reveal style="--d:1300">
+          <button class="btn btn--line" type="button" data-go="6">Continue</button>
+          <button class="btn btn--text" type="button" data-go="4">Back</button>
         </div>
       </div>
     </section>
 
-    <!-- Screen 6 — Final message -->
-    <section class="screen" id="screen-6" aria-labelledby="title-6" hidden>
-      <div class="panel panel--final">
+    <!-- Screen 6 — The final moment -->
+    <section class="screen screen--final" id="screen-6" aria-labelledby="title-6" hidden>
+      <div class="panel">
         <h2 class="sr-only" id="title-6" tabindex="-1">One last note</h2>
-        <article class="note">
-          <span class="note-fold" aria-hidden="true"></span>
-          <svg class="rose rose--note" aria-hidden="true"><use href="#rose"/></svg>
-          <p>If today was difficult, I hope tomorrow is a little kinder to you.</p>
-          <p>And if tomorrow isn't perfect either, that's okay. We'll take it one day at a time.</p>
-          <p>Please take care of yourself, Mommy. I wish I could kiss your forehead right now.</p>
-          <p class="note-last">I love you the most in this entire world. ❤️</p>
-        </article>
-        <div class="actions" id="kiss-actions">
-          <button class="btn btn--primary" type="button" id="kiss">One more kiss, please 💋</button>
-          <button class="btn btn--ghost" type="button" data-go="5">← Back</button>
+        <div class="closing" id="closing">
+          <p data-reveal style="--d:300">If today was difficult, I hope tomorrow is a little kinder to you.</p>
+          <p data-reveal style="--d:1300">And if tomorrow isn't perfect either, that's okay. We'll take it one day at a time.</p>
+          <p data-reveal style="--d:2300">Please take care of yourself, Mommy. I wish I could kiss your forehead right now.</p>
+          <p class="closing-last" data-reveal style="--d:3500">I love you the most in this entire world. ❤️</p>
+        </div>
+        <div class="actions" id="kiss-actions" data-reveal style="--d:4500">
+          <button class="btn btn--gold" type="button" id="kiss">One more kiss, please 💋</button>
+          <button class="btn btn--text" type="button" data-go="5">Back</button>
         </div>
         <div class="finale" id="finale" hidden>
-          <div class="burst" id="burst" aria-hidden="true"></div>
+          <span class="bloom" aria-hidden="true"></span>
           <p class="finale-text" id="finale-text" tabindex="-1">The end? Not really. I'll keep finding new ways to love you. ❤️</p>
-          <button class="btn btn--small" type="button" id="replay">↺ Read it again</button>
+          <button class="btn btn--line" type="button" id="replay">Replay</button>
         </div>
       </div>
     </section>

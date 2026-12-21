@@ -1,50 +1,67 @@
-/* A Little Piece of My Heart — interactions
+/* A Little Piece of My Heart — The Midnight Edition
    Plain JavaScript, no dependencies, nothing sent anywhere. */
 (function () {
   'use strict';
 
-  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-  var dots = Array.prototype.slice.call(document.querySelectorAll('#progress li'));
-  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var slice = Array.prototype.slice;
+  var body = document.body;
+  var screens = slice.call(document.querySelectorAll('.screen'));
+  var dots = slice.call(document.querySelectorAll('#progress li'));
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  var envelope = document.getElementById('envelope');
-  var openButton = document.getElementById('open-letter');
-  var envelopeHint = document.getElementById('envelope-hint');
-  var envelopeTimer = null;
-
-  var flips = Array.prototype.slice.call(document.querySelectorAll('.flip'));
-
-  var kissButton = document.getElementById('kiss');
-  var kissActions = document.getElementById('kiss-actions');
-  var finale = document.getElementById('finale');
-  var finaleText = document.getElementById('finale-text');
-  var burst = document.getElementById('burst');
-  var replayButton = document.getElementById('replay');
+  var current = 1;
+  var transitioning = false;
+  var swapTimer = null;
 
   /* ---------- Moving between screens ---------- */
 
-  function go(number) {
-    clearTimeout(envelopeTimer);
-
+  function show(number) {
     screens.forEach(function (screen, index) {
       var active = index + 1 === number;
-      screen.hidden = !active;
-      screen.classList.toggle('is-active', active);
+      screen.classList.remove('is-leaving');
+      if (!active) {
+        screen.classList.remove('is-active');
+        screen.hidden = true;
+      }
     });
+
+    var next = screens[number - 1];
+    next.hidden = false;
+    void next.offsetWidth;            /* restart the entrance animations */
+    next.classList.add('is-active');
 
     dots.forEach(function (dot, index) {
       dot.classList.toggle('is-done', index + 1 < number);
       dot.classList.toggle('is-current', index + 1 === number);
     });
 
-    if (number === 2) { resetEnvelope(); }
+    body.setAttribute('data-screen', String(number));
+    current = number;
+
+    if (number === 2) { resetInvite(); }
+    if (number === 3) { prepareLetter(); }
+    if (number === 4) { renderReasons(); }
 
     window.scrollTo(0, 0);
 
-    var heading = screens[number - 1].querySelector('[tabindex="-1"]');
+    var heading = next.querySelector('[tabindex="-1"]');
     if (heading) {
       try { heading.focus({ preventScroll: true }); } catch (error) { heading.focus(); }
     }
+  }
+
+  function go(number) {
+    if (transitioning || number === current) { return; }
+    clearTimeout(inviteTimer);
+
+    if (reducedMotion) { show(number); return; }
+
+    transitioning = true;
+    screens[current - 1].classList.add('is-leaving');
+    swapTimer = setTimeout(function () {
+      transitioning = false;
+      show(number);
+    }, 460);
   }
 
   document.addEventListener('click', function (event) {
@@ -52,62 +69,186 @@
     if (trigger) { go(Number(trigger.getAttribute('data-go'))); }
   });
 
-  /* ---------- Envelope ---------- */
+  /* ---------- Screen 2: the sealed letter ---------- */
 
-  function resetEnvelope() {
-    envelope.classList.remove('is-open');
-    envelope.disabled = false;
+  var invite = document.getElementById('invite');
+  var openButton = document.getElementById('open-letter');
+  var inviteTimer = null;
+
+  function resetInvite() {
+    invite.classList.remove('is-open');
+    screens[1].classList.remove('is-opening');
+    invite.disabled = false;
     openButton.disabled = false;
-    envelopeHint.textContent = 'Tap the seal to open it';
   }
 
-  function openEnvelope() {
-    if (envelope.classList.contains('is-open')) { return; }
-    envelope.classList.add('is-open');
-    envelope.disabled = true;
+  function openInvite() {
+    if (transitioning || invite.classList.contains('is-open')) { return; }
+    invite.classList.add('is-open');
+    screens[1].classList.add('is-opening');
+    invite.disabled = true;
     openButton.disabled = true;
-    envelopeHint.textContent = 'Opening…';
-    envelopeTimer = setTimeout(function () { go(3); }, reducedMotion ? 350 : 2300);
+    inviteTimer = setTimeout(function () { go(3); }, reducedMotion ? 300 : 1750);
   }
 
-  envelope.addEventListener('click', openEnvelope);
-  openButton.addEventListener('click', openEnvelope);
+  invite.addEventListener('click', openInvite);
+  openButton.addEventListener('click', openInvite);
 
-  /* ---------- Flip cards ---------- */
+  /* ---------- Screen 3: the letter surfaces as it is read ---------- */
 
-  function setFlip(card, open) {
-    card.setAttribute('aria-pressed', open ? 'true' : 'false');
-    card.querySelector('.flip-front').setAttribute('aria-hidden', open ? 'true' : 'false');
-    card.querySelector('.flip-back').setAttribute('aria-hidden', open ? 'false' : 'true');
+  var letter = document.getElementById('letter');
+  var letterObserver = null;
+
+  function prepareLetter() {
+    if (reducedMotion || !('IntersectionObserver' in window)) { return; }
+
+    var parts = slice.call(letter.children);
+    if (letterObserver) { letterObserver.disconnect(); }
+
+    parts.forEach(function (part) {
+      part.classList.remove('is-in');
+      part.style.transitionDelay = '';
+    });
+    letter.classList.add('js-reveal');
+
+    letterObserver = new IntersectionObserver(function (entries) {
+      var order = 0;
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        entry.target.style.transitionDelay = (0.35 + order * 0.16).toFixed(2) + 's';
+        entry.target.classList.add('is-in');
+        letterObserver.unobserve(entry.target);
+        order += 1;
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+
+    parts.forEach(function (part) { letterObserver.observe(part); });
   }
 
-  flips.forEach(function (card) {
-    setFlip(card, false);
-    card.addEventListener('click', function () {
-      setFlip(card, card.getAttribute('aria-pressed') !== 'true');
+  /* ---------- Screen 4: ten reasons, one at a time ---------- */
+
+  var reasons = slice.call(document.querySelectorAll('#reasons .reason'));
+  var ticks = slice.call(document.querySelectorAll('#reason-ticks li'));
+  var reasonNext = document.getElementById('reason-next');
+  var reasonBack = document.getElementById('reason-back');
+  var lastReason = reasons.length - 1;       /* the closing line after the tenth */
+  var reasonIndex = 0;
+  var revealed = [];
+
+  function renderReasons() {
+    reasons.forEach(function (item, index) {
+      var isCurrent = index === reasonIndex;
+      var isRevealed = !!revealed[index];
+      var button = item.querySelector('.reason-reveal');
+      var text = item.querySelector('.reason-text');
+
+      item.classList.toggle('is-current', isCurrent);
+      item.classList.toggle('is-revealed', isRevealed);
+      item.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+      if (button) {
+        button.setAttribute('aria-expanded', isRevealed ? 'true' : 'false');
+        button.tabIndex = isCurrent && !isRevealed ? 0 : -1;
+      }
+      if (text) { text.setAttribute('aria-hidden', isRevealed ? 'false' : 'true'); }
+    });
+
+    ticks.forEach(function (tick, index) {
+      tick.classList.toggle('is-done', index < reasonIndex || (reasonIndex === lastReason));
+      tick.classList.toggle('is-current', index === reasonIndex && reasonIndex !== lastReason);
+    });
+
+    if (reasonIndex === lastReason) {
+      reasonNext.textContent = 'Continue';
+    } else if (!revealed[reasonIndex]) {
+      reasonNext.textContent = 'Reveal';
+    } else {
+      reasonNext.textContent = reasonIndex === lastReason - 1 ? 'Next' : 'Next reason';
+    }
+  }
+
+  function revealReason() {
+    if (reasonIndex === lastReason || revealed[reasonIndex]) { return; }
+    revealed[reasonIndex] = true;
+    renderReasons();
+  }
+
+  reasons.forEach(function (item, index) {
+    var button = item.querySelector('.reason-reveal');
+    if (!button) { return; }
+    button.addEventListener('click', function () {
+      if (index === reasonIndex) { revealReason(); }
     });
   });
 
-  /* ---------- Final message ---------- */
+  reasonNext.addEventListener('click', function () {
+    if (reasonIndex === lastReason) { go(5); return; }
+    if (!revealed[reasonIndex]) { revealReason(); return; }
+    reasonIndex += 1;
+    renderReasons();
+  });
 
-  function heartMarkup(size) {
-    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 32 32"><use href="#heart"/></svg>';
+  reasonBack.addEventListener('click', function () {
+    if (reasonIndex === 0) { go(3); return; }
+    reasonIndex -= 1;
+    renderReasons();
+  });
+
+  function resetReasons() {
+    reasonIndex = 0;
+    revealed = [];
+    renderReasons();
   }
+
+  /* ---------- Screen 5: comfort corner ---------- */
+
+  var lights = slice.call(document.querySelectorAll('#lights .light'));
+  var comfort = document.getElementById('comfort');
+  var comfortMessages = slice.call(comfort.querySelectorAll('.comfort-msg'));
+
+  function selectLight(chosen) {
+    lights.forEach(function (light, index) {
+      var active = index === chosen;
+      if (active) { light.classList.add('is-lit'); }
+      light.classList.toggle('is-active', active);
+      light.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+
+    comfortMessages.forEach(function (message, index) {
+      var shown = index === chosen;
+      message.classList.toggle('is-shown', shown);
+      message.setAttribute('aria-hidden', shown ? 'false' : 'true');
+    });
+
+    comfort.classList.toggle('has-selection', chosen >= 0);
+    body.style.setProperty('--warmth', String(document.querySelectorAll('#lights .is-lit').length));
+
+    if (chosen >= 0 && comfort.scrollIntoView) {
+      comfort.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+    }
+  }
+
+  lights.forEach(function (light, index) {
+    light.addEventListener('click', function () { selectLight(index); });
+  });
+
+  function resetComfort() {
+    lights.forEach(function (light) { light.classList.remove('is-lit'); });
+    selectLight(-1);
+  }
+
+  /* ---------- Screen 6: the final moment ---------- */
+
+  var kissButton = document.getElementById('kiss');
+  var kissActions = document.getElementById('kiss-actions');
+  var closing = document.getElementById('closing');
+  var finale = document.getElementById('finale');
+  var finaleText = document.getElementById('finale-text');
+  var replayButton = document.getElementById('replay');
 
   function showFinale() {
     kissActions.hidden = true;
+    closing.classList.add('is-dimmed');
     finale.hidden = false;
-
-    var markup = '';
-    for (var i = 0; i < 14; i++) {
-      var size = 14 + Math.round(Math.random() * 14);
-      var dx = Math.round((Math.random() - 0.5) * 260);
-      var dy = -Math.round(90 + Math.random() * 170);
-      var rot = Math.round((Math.random() - 0.5) * 60);
-      var delay = (Math.random() * 0.35).toFixed(2);
-      markup += heartMarkup(size).replace('<svg ', '<svg style="--dx:' + dx + 'px;--dy:' + dy + 'px;--rot:' + rot + 'deg;animation-delay:' + delay + 's" ');
-    }
-    burst.innerHTML = markup;
 
     try { finaleText.focus({ preventScroll: true }); } catch (error) { finaleText.focus(); }
     if (finale.scrollIntoView) {
@@ -118,49 +259,25 @@
   function resetFinale() {
     finale.hidden = true;
     kissActions.hidden = false;
-    burst.innerHTML = '';
+    closing.classList.remove('is-dimmed');
   }
 
   kissButton.addEventListener('click', showFinale);
 
   replayButton.addEventListener('click', function () {
-    flips.forEach(function (card) { setFlip(card, false); });
-    resetFinale();
-    resetEnvelope();
+    if (transitioning) { return; }
     go(1);
+    setTimeout(function () {
+      resetReasons();
+      resetComfort();
+      resetFinale();
+      resetInvite();
+    }, reducedMotion ? 0 : 480);
   });
 
-  /* ---------- Floating hearts and sparkles ---------- */
+  /* ---------- Start ---------- */
 
-  function buildAmbient() {
-    var layer = document.getElementById('ambient');
-    if (!layer || reducedMotion) { return; }
-
-    var markup = '';
-    var i;
-
-    for (i = 0; i < 12; i++) {
-      var size = 10 + Math.round(Math.random() * 12);
-      var left = Math.round(Math.random() * 96);
-      var duration = (16 + Math.random() * 14).toFixed(1);
-      var delay = (-Math.random() * 30).toFixed(1);
-      var peak = (0.18 + Math.random() * 0.22).toFixed(2);
-      markup += '<svg class="float-heart' + (i % 4 === 0 ? ' is-deep' : '') + '" width="' + size + '" height="' + size +
-        '" viewBox="0 0 32 32" style="left:' + left + '%;--peak:' + peak + ';animation-duration:' + duration +
-        's;animation-delay:' + delay + 's"><use href="#heart"/></svg>';
-    }
-
-    for (i = 0; i < 10; i++) {
-      var sparkleSize = 6 + Math.round(Math.random() * 7);
-      markup += '<span class="sparkle" style="left:' + Math.round(Math.random() * 96) + '%;top:' +
-        Math.round(Math.random() * 94) + '%;width:' + sparkleSize + 'px;height:' + sparkleSize +
-        'px;animation-duration:' + (3.5 + Math.random() * 4).toFixed(1) + 's;animation-delay:' +
-        (-Math.random() * 6).toFixed(1) + 's"></span>';
-    }
-
-    layer.innerHTML = markup;
-  }
-
-  buildAmbient();
-  go(1);
+  resetReasons();
+  resetComfort();
+  dots.forEach(function (dot, index) { dot.classList.toggle('is-current', index === 0); });
 })();
