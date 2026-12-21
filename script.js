@@ -145,7 +145,15 @@
     railTips.forEach(function (tip) { tip.style.transform = 'translateY(' + (progress * 100).toFixed(2) + '%)'; });
   }
 
+  var rails = document.querySelector('.rails');
+  var movingTimer = null;
+
   function queueRails() {
+    if (current === 3 && rails) {
+      rails.classList.add('is-moving');
+      clearTimeout(movingTimer);
+      movingTimer = setTimeout(function () { rails.classList.remove('is-moving'); }, 320);
+    }
     if (railFrame === null && current === 3) {
       railFrame = window.requestAnimationFrame ? window.requestAnimationFrame(updateRails) : setTimeout(updateRails, 16);
     }
