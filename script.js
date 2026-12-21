@@ -9,6 +9,7 @@
   var dots = slice.call(document.querySelectorAll('#progress li'));
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  var chapter = document.getElementById('chapter');
   var current = 1;
   var transitioning = false;
   var swapTimer = null;
@@ -36,6 +37,7 @@
     });
 
     body.setAttribute('data-screen', String(number));
+    if (chapter) { chapter.textContent = '0' + number; }
     current = number;
 
     if (number === 2) { resetInvite(); }
@@ -43,6 +45,7 @@
     if (number === 4) { renderReasons(); }
 
     window.scrollTo(0, 0);
+    updateRails();
 
     var heading = next.querySelector('[tabindex="-1"]');
     if (heading) {
@@ -124,6 +127,32 @@
 
     parts.forEach(function (part) { letterObserver.observe(part); });
   }
+
+  /* Reading progress: both rails fill from top to bottom as the letter is scrolled */
+
+  var railFills = slice.call(document.querySelectorAll('.rail-fill'));
+  var railTips = slice.call(document.querySelectorAll('.rail-tip'));
+  var railFrame = null;
+
+  function updateRails() {
+    railFrame = null;
+    if (current !== 3) { return; }
+    var root = document.documentElement;
+    var distance = root.scrollHeight - window.innerHeight;
+    var scrolled = window.pageYOffset || root.scrollTop || 0;
+    var progress = distance > 0 ? Math.min(1, Math.max(0, scrolled / distance)) : 1;
+    railFills.forEach(function (fill) { fill.style.transform = 'scaleY(' + progress.toFixed(4) + ')'; });
+    railTips.forEach(function (tip) { tip.style.transform = 'translateY(' + (progress * 100).toFixed(2) + '%)'; });
+  }
+
+  function queueRails() {
+    if (railFrame === null && current === 3) {
+      railFrame = window.requestAnimationFrame ? window.requestAnimationFrame(updateRails) : setTimeout(updateRails, 16);
+    }
+  }
+
+  window.addEventListener('scroll', queueRails, { passive: true });
+  window.addEventListener('resize', queueRails);
 
   /* ---------- Screen 4: ten reasons, one at a time ---------- */
 

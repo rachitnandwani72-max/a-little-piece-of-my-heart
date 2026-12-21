@@ -45,6 +45,8 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+::selection { background: rgba(215, 189, 145, .3); color: var(--ivory); }
+
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; }
@@ -61,7 +63,10 @@ button { font: inherit; color: inherit; }
   white-space: nowrap;
 }
 
-/* ---------- Backdrop: light, tint, vignette, grain ---------- */
+/* ---------- Backdrop ----------
+   Built in layers, back to front: a mesh of deep colour fields, two soft
+   lights that move from scene to scene, a few out-of-focus lights for
+   depth, a vignette, fine film grain, and a hairline frame on wide screens. */
 
 .backdrop {
   position: fixed;
@@ -69,68 +74,114 @@ button { font: inherit; color: inherit; }
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--plum), var(--charcoal));
+  background:
+    radial-gradient(95% 55% at 50% -12%, rgba(215, 189, 145, .17) 0%, transparent 62%),
+    radial-gradient(75% 48% at 108% 26%, rgba(97, 40, 60, .5) 0%, transparent 66%),
+    radial-gradient(85% 55% at -12% 72%, rgba(74, 28, 46, .8) 0%, transparent 68%),
+    radial-gradient(70% 42% at 86% 108%, rgba(97, 40, 60, .42) 0%, transparent 70%),
+    linear-gradient(180deg, #1F1324 0%, var(--plum) 38%, #130E16 72%, var(--charcoal) 100%);
 }
 
 .backdrop > span { position: absolute; display: block; }
 
+/* Moving lights. Drawn small and scaled up, which is light work for a phone. */
 .glow {
   left: 50%;
   top: 50%;
-  width: 150vmax;
-  height: 150vmax;
-  margin: -75vmax 0 0 -75vmax;
+  width: 90vmax;
+  height: 90vmax;
+  margin: -45vmax 0 0 -45vmax;
   border-radius: 50%;
-  transition: transform 2.2s var(--ease), opacity 2.2s ease;
+  transition: transform 2.4s var(--ease), opacity 2.4s ease;
   will-change: transform, opacity;
 }
 
 .glow--amber {
-  background: radial-gradient(circle, rgba(226, 184, 124, .34) 0%, rgba(215, 189, 145, .12) 28%, transparent 58%);
-  transform: translate(0, -46%) scale(.85);
+  background: radial-gradient(circle, rgba(230, 190, 130, .36) 0%, rgba(215, 189, 145, .13) 28%, transparent 58%);
+  transform: translate(0, -66vmax) scale(1.45);
   opacity: .8;
 }
 
 .glow--wine {
-  background: radial-gradient(circle, rgba(97, 40, 60, .55) 0%, rgba(53, 20, 33, .3) 34%, transparent 62%);
-  transform: translate(22%, 46%) scale(.9);
-  opacity: .8;
+  background: radial-gradient(circle, rgba(112, 44, 68, .6) 0%, rgba(53, 20, 33, .32) 34%, transparent 62%);
+  transform: translate(33vmax, 69vmax) scale(1.5);
+  opacity: .85;
 }
 
 .tint {
   inset: 0;
   background: linear-gradient(180deg, #3b1624, #24101a);
   opacity: 0;
-  transition: opacity 2.2s ease;
+  transition: opacity 2.4s ease;
+}
+
+/* Out-of-focus lights: large, very soft pools of light that drift slowly */
+.bokeh { inset: 0; transition: opacity 2.4s ease; }
+
+.bokeh i {
+  position: absolute;
+  width: var(--s, 220px);
+  height: var(--s, 220px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(230, 198, 150, .1) 0%, rgba(215, 189, 145, .055) 36%, transparent 68%);
+  animation: bokeh var(--t, 26s) ease-in-out infinite alternate;
+  animation-delay: var(--dl, 0s);
+  will-change: transform, opacity;
+}
+.bokeh i:nth-child(even) {
+  background: radial-gradient(circle, rgba(176, 86, 116, .2) 0%, rgba(150, 70, 98, .1) 38%, transparent 70%);
+}
+
+.bokeh i:nth-child(1) { --s: 230px; left: -6%;  top: 8%;  --x: 28px;  --y: -30px; --t: 24s; }
+.bokeh i:nth-child(2) { --s: 360px; right: -130px; top: 22%; --x: -32px; --y: 36px;  --t: 31s; --dl: -8s; }
+.bokeh i:nth-child(3) { --s: 420px; left: -170px; top: 46%; --x: 36px;  --y: -28px; --t: 34s; --dl: -4s; }
+.bokeh i:nth-child(4) { --s: 260px; left: 52%;  top: 62%; --x: -24px; --y: -38px; --t: 27s; --dl: -12s; }
+.bokeh i:nth-child(5) { --s: 300px; left: 8%;   top: 80%; --x: 32px;  --y: -24px; --t: 29s; --dl: -16s; }
+.bokeh i:nth-child(6) { --s: 200px; left: 62%;  top: -2%; --x: -20px; --y: 28px;  --t: 22s; --dl: -6s; }
+.bokeh i:nth-child(7) { --s: 150px; left: 30%;  top: 34%; --x: 22px;  --y: 26px;  --t: 20s; --dl: -10s; }
+
+@keyframes bokeh {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: .5; }
+  to   { transform: translate3d(var(--x, 24px), var(--y, -30px), 0) scale(1.14); opacity: 1; }
 }
 
 .vignette {
   inset: 0;
-  background: radial-gradient(ellipse 85% 75% at 50% 45%, transparent 45%, rgba(8, 6, 10, .62) 100%);
+  background:
+    radial-gradient(ellipse 90% 78% at 50% 44%, transparent 42%, rgba(8, 6, 10, .66) 100%),
+    linear-gradient(180deg, rgba(8, 6, 10, .28) 0%, transparent 16%, transparent 80%, rgba(8, 6, 10, .4) 100%);
 }
 
 .grain {
   inset: 0;
-  opacity: .5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .86 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: .55;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .91 0 0 0 0 .86 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+.frame { display: none !important; }
+
 /* Each scene moves the light somewhere new */
-body[data-screen="2"] .glow--amber { transform: translate(0, -6%) scale(.55); opacity: .7; }
-body[data-screen="2"] .glow--wine  { transform: translate(-18%, 30%) scale(.9); opacity: .7; }
+body[data-screen="2"] .glow--amber { transform: translate(0, -9vmax) scale(.95); opacity: .75; }
+body[data-screen="2"] .glow--wine  { transform: translate(-27vmax, 45vmax) scale(1.5); opacity: .75; }
 
-body[data-screen="3"] .glow--amber { transform: translate(0, -62%) scale(.95); opacity: .4; }
-body[data-screen="3"] .glow--wine  { transform: translate(0, 60%) scale(1); opacity: .55; }
+body[data-screen="3"] .glow--amber { transform: translate(0, -92vmax) scale(1.6); opacity: .45; }
+body[data-screen="3"] .glow--wine  { transform: translate(0, 90vmax) scale(1.67); opacity: .6; }
+body[data-screen="3"] .bokeh { opacity: .4; }
 
-body[data-screen="4"] .glow--amber { transform: translate(0, -12%) scale(.5); opacity: .55; }
-body[data-screen="4"] .glow--wine  { transform: translate(26%, -40%) scale(.8); opacity: .7; }
+body[data-screen="4"] .glow--amber { transform: translate(0, -17vmax) scale(.86); opacity: .6; }
+body[data-screen="4"] .glow--wine  { transform: translate(39vmax, -60vmax) scale(1.35); opacity: .75; }
 
-body[data-screen="5"] .glow--amber { transform: translate(0, 8%) scale(.7); opacity: calc(.28 + var(--warmth, 0) * .11); }
-body[data-screen="5"] .glow--wine  { transform: translate(-24%, 44%) scale(.9); opacity: .75; }
+body[data-screen="5"] .glow--amber { transform: translate(0, 12vmax) scale(1.17); opacity: calc(.28 + var(--warmth, 0) * .11); }
+body[data-screen="5"] .glow--wine  { transform: translate(-36vmax, 66vmax) scale(1.5); opacity: .8; }
 
-body[data-screen="6"] .glow--amber { transform: translate(0, -44%) scale(.95); opacity: .75; }
-body[data-screen="6"] .glow--wine  { transform: translate(0, 52%) scale(1.1); opacity: .9; }
-body[data-screen="6"] .tint { opacity: .6; }
+body[data-screen="6"] .glow--amber { transform: translate(0, -66vmax) scale(1.6); opacity: .8; }
+body[data-screen="6"] .glow--wine  { transform: translate(0, 78vmax) scale(1.85); opacity: .9; }
+body[data-screen="6"] .tint { opacity: .55; }
+body[data-screen="6"] .bokeh { opacity: .7; }
+
+/* ---------- Page furniture (larger screens only) ---------- */
+
+.chrome { display: none; }
 
 /* ---------- Progress ---------- */
 
@@ -306,12 +357,32 @@ main { position: relative; z-index: 1; }
 }
 
 .btn--gold {
+  position: relative;
+  overflow: hidden;
   color: #1b1016;
   background: linear-gradient(180deg, #E7D4B0 0%, var(--gold) 52%, #C4A878 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .35),
     0 14px 44px -12px rgba(215, 189, 145, .55);
 }
+.btn--gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 46%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, .5) 50%, transparent 100%);
+  transform: translateX(-130%);
+  animation: sheen 7s ease-in-out 2.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes sheen {
+  0%        { transform: translateX(-130%); }
+  22%, 100% { transform: translateX(330%); }
+}
+
 .btn--gold:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 18px 54px -10px rgba(215, 189, 145, .7); }
 .btn--gold:active { transform: scale(.98); }
 
@@ -344,7 +415,19 @@ main { position: relative; z-index: 1; }
 
 /* ---------- Screen 2: the sealed letter ---------- */
 
-.invite-stage { padding: 24px 0 44px; }
+.invite-stage { position: relative; padding: 24px 0 44px; }
+
+.invite-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: min(62vw, 300px);
+  height: 30px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .6) 0%, transparent 70%);
+  pointer-events: none;
+}
 
 .invite-float {
   width: -moz-fit-content;
@@ -598,6 +681,65 @@ main { position: relative; z-index: 1; }
   font-size: clamp(1.8rem, 7.6vw, 2.2rem);
   line-height: 1.2;
   color: var(--gold);
+}
+
+/* a short gold rule after the greeting and before the signature */
+.letter .letter-rule {
+  width: 60px;
+  height: 1px;
+  margin-top: 1.5em;
+  background: linear-gradient(90deg, var(--gold), rgba(215, 189, 145, 0));
+}
+.letter .letter-rule--end { margin-top: 2.6em; }
+.letter .letter-rule--end + .letter-closing { margin-top: 1.5em; }
+
+/* Reading progress: a rail on each side of the letter that fills as she reads */
+.rails {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  top: 78px;
+  bottom: max(34px, env(safe-area-inset-bottom));
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(241, 233, 221, .1);
+}
+.rail--left  { left:  max(10px, calc(50% - 330px - 40px)); }
+.rail--right { right: max(10px, calc(50% - 330px - 40px)); }
+
+.rail-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(215, 189, 145, .3) 0%, var(--gold) 100%);
+  box-shadow: 0 0 10px rgba(215, 189, 145, .35);
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+/* the bright point at the reading position */
+.rail-tip {
+  position: absolute;
+  inset: 0;
+  transform: translateY(0%);
+  will-change: transform;
+}
+.rail-tip i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--ivory);
+  box-shadow: 0 0 0 3px rgba(215, 189, 145, .16), 0 0 14px 3px rgba(226, 190, 132, .85);
 }
 
 /* paragraphs surface as they are reached (class added by script.js) */
@@ -969,6 +1111,44 @@ main { position: relative; z-index: 1; }
 }
 
 /* ---------- Larger screens ---------- */
+
+@media (min-width: 900px) {
+  .frame {
+    display: block !important;
+    inset: 22px;
+    border: 1px solid rgba(215, 189, 145, .1);
+    --c: rgba(215, 189, 145, .5);
+    background:
+      linear-gradient(var(--c), var(--c)) left top / 22px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) left top / 1px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) right top / 22px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) right top / 1px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) left bottom / 22px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) left bottom / 1px 22px no-repeat,
+      linear-gradient(var(--c), var(--c)) right bottom / 22px 1px no-repeat,
+      linear-gradient(var(--c), var(--c)) right bottom / 1px 22px no-repeat;
+  }
+
+  .chrome {
+    display: block;
+    position: fixed;
+    top: 44px;
+    z-index: 2;
+    font-size: .72rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: rgba(241, 233, 221, .5);
+    transition: opacity 1.2s ease;
+  }
+  .chrome--brand { left: 50px; }
+  .chrome--count { right: 50px; font-variant-numeric: tabular-nums; }
+  .chrome--count span { color: var(--gold); }
+  body[data-screen="1"] .chrome--brand { opacity: 0; }
+
+  .progress { top: 44px; }
+}
 
 @media (min-width: 720px) {
   .screen { padding: 96px 40px 64px; }
